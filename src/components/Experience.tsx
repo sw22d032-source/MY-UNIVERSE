@@ -6,7 +6,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Step } from "@/lib/types";
 import { Music } from "@/lib/music";
 import { content } from "@/content";
-import { Finale, GlowButton, Photo, StarsSection, Welcome } from "./Sections";
+import { Finale, GlowButton, StarsSection, Welcome } from "./Sections";
+import { Photo } from "./PhotoSection";
 import { Letter } from "./LetterSection";
 
 import { detectQuality, type Quality } from "./three/quality";
@@ -35,6 +36,8 @@ export default function Experience() {
   const [pulses, setPulses] = useState(0);
   const [celebrate, setCelebrate] = useState(false);
   const [letterDone, setLetterDone] = useState(false);
+  const [photoPulse, setPhotoPulse] = useState(0);
+  const [photoZoom, setPhotoZoom] = useState(false);
   const music = useRef<Music | null>(null);
 
   useEffect(() => () => music.current?.stop(), []);
@@ -51,6 +54,7 @@ export default function Experience() {
     setSelected(null);
     setCelebrate(false);
     setLetterDone(false);
+    setPhotoZoom(false);
     setStep(s);
   };
 
@@ -76,11 +80,12 @@ export default function Experience() {
   }, []);
 
   const onLetterDone = useCallback(() => setLetterDone(true), []);
+  const onPhotoTap = useCallback(() => setPhotoPulse((n) => n + 1), []);
 
   // Доод талд тогтмол гарч ирэх "Дараах" товч
   const allStars = opened.size >= total;
   const dock: { label: string; hot?: boolean; onClick: () => void } | null =
-    step === "photo"
+    step === "photo" && !photoZoom
       ? { label: content.nextButton, onClick: () => go("stars") }
       : step === "stars" && selected === null && !celebrate
         ? { label: content.starsSection.nextButton, hot: allStars, onClick: () => go("letter") }
@@ -110,6 +115,8 @@ export default function Experience() {
             onSelectStar={selectStar}
             onHeartPulse={() => setPulses((p) => p + 1)}
             celebrate={celebrate}
+            photoPulse={photoPulse}
+            photoZoom={photoZoom}
             quality={quality}
           />
         ) : (
@@ -129,7 +136,7 @@ export default function Experience() {
             exit={{ opacity: 0, filter: "blur(10px)", transition: { duration: 0.9 } }}
           >
             {step === "welcome" && <Welcome pulses={pulses} onEnter={() => go("photo")} />}
-            {step === "photo" && <Photo />}
+            {step === "photo" && <Photo onTap={onPhotoTap} onZoomChange={setPhotoZoom} />}
             {step === "stars" && (
               <StarsSection
                 opened={opened}

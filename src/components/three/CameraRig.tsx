@@ -18,7 +18,7 @@ const CAMERA: Record<Step, [number, number, number]> = {
 const LOOK_Y: Record<Step, number> = { welcome: 0, photo: 0, stars: 0, letter: -0.6, finale: 0.6 };
 
 /** Алхам бүрт камер зөөлөн шилжинэ; эхлэлд алсаас ойртож орно (Canvas-ийн анхны z = 26) */
-export function CameraRig({ step, focus }: { step: Step; focus: THREE.Vector3 | null }) {
+export function CameraRig({ step, focus, zoom = false }: { step: Step; focus: THREE.Vector3 | null; zoom?: boolean }) {
   const q = useQuality();
   const pos = useMemo(() => new THREE.Vector3(), []);
   const lookTarget = useMemo(() => new THREE.Vector3(), []);
@@ -33,7 +33,9 @@ export function CameraRig({ step, focus }: { step: Step; focus: THREE.Vector3 | 
       pos.set(lookTarget.x + px * 0.15, lookTarget.y + py * 0.1, focus.z + 5.5);
       speed = 1.6;
     } else {
-      const [x, y, z] = CAMERA[step];
+      const [x, y, z0] = CAMERA[step];
+      // Зургийг томруулах үед камер ойртоно
+      const z = step === "photo" && zoom ? 5.2 : z0;
       const par = step === "welcome" ? 1.2 : 0.9;
       pos.set(x + px * par, y + py * par * 0.55, z);
       if (step === "letter" && !q.reduced) {

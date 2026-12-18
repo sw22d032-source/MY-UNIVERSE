@@ -23,10 +23,12 @@ type Props = {
   onSelectStar: (i: number) => void;
   onHeartPulse?: () => void;
   celebrate: boolean;
+  photoPulse: number;
+  photoZoom: boolean;
   quality: Quality;
 };
 
-function Universe({ step, opened, selected, onSelectStar, onHeartPulse, celebrate, quality }: Props) {
+function Universe({ step, opened, selected, onSelectStar, onHeartPulse, celebrate, photoPulse, photoZoom, quality }: Props) {
   const glow = useMemo(makeGlowTexture, []);
   const flare = useMemo(makeFlareTexture, []);
   const ring = useMemo(makeRingTexture, []);
@@ -72,7 +74,7 @@ function Universe({ step, opened, selected, onSelectStar, onHeartPulse, celebrat
       <ShootingStars />
 
       <PulseHeart visible={step === "welcome"} glow={glow} ring={ring} onPulse={onHeartPulse} />
-      <OrbitStars glow={glow} visible={step === "photo"} />
+      <OrbitStars glow={glow} visible={step === "photo"} pulse={photoPulse} />
       <Constellation
         positions={positions}
         glow={glow}
@@ -86,7 +88,7 @@ function Universe({ step, opened, selected, onSelectStar, onHeartPulse, celebrat
       {burst && <Burst key={burst.k} origin={burst.p} glow={glow} ring={ring} />}
       <HeartOfStars glow={glow} active={step === "finale"} />
 
-      <CameraRig step={step} focus={focus} />
+      <CameraRig step={step} focus={focus} zoom={photoZoom} />
 
       <Suspense fallback={null}>
         <Effects low={low} />
