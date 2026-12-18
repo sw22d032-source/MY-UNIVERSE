@@ -142,6 +142,8 @@ export function HeartPuzzle({ onDockHot }: { onDockHot?: (h: boolean) => void })
   const [near, setNear] = useState<number | null>(null);
   const [sparkle, setSparkle] = useState<{ i: number; k: number } | null>(null);
   const [whole, setWhole] = useState(false);
+  const [reveal, setReveal] = useState(false);
+  const [photoOk, setPhotoOk] = useState(true);
   const done = locked.every(Boolean);
 
   useEffect(() => {
@@ -158,8 +160,13 @@ export function HeartPuzzle({ onDockHot }: { onDockHot?: (h: boolean) => void })
   useEffect(() => {
     if (!done) return;
     const t = setTimeout(() => setWhole(true), 450);
+    // Зүрхний цохилт, гэрлийн animation дууссаны дараа түүний зураг зүрхэн дотроос тодорно
+    const t2 = setTimeout(() => setReveal(true), 2700);
     onDockHot?.(true);
-    return () => clearTimeout(t);
+    return () => {
+      clearTimeout(t);
+      clearTimeout(t2);
+    };
   }, [done, onDockHot]);
 
   // Хэсгүүдийг дэлгэцнээс гаргалгүй, гарчигт ойртуулалгүй тараана
@@ -264,6 +271,42 @@ export function HeartPuzzle({ onDockHot }: { onDockHot?: (h: boolean) => void })
               </>
             )}
           </AnimatePresence>
+
+          {/* Зүрхний хэлбэртэй зураг: ягаан гэрлээс аажмаар тодорч гарна */}
+          <AnimatePresence>
+            {reveal && photoOk && (
+              <motion.div
+                className="absolute inset-0 z-[15]"
+                initial={{ opacity: 0, scale: 0.92, filter: "blur(14px) brightness(1.6)" }}
+                animate={{ opacity: 1, scale: 1, filter: "blur(0px) brightness(1)" }}
+                transition={{ duration: 2, ease }}
+              >
+                <div className="absolute inset-0" style={{ WebkitMaskImage: MASK, maskImage: MASK, WebkitMaskSize: "100% 100%", maskSize: "100% 100%" }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={content.photo}
+                    alt=""
+                    onError={() => setPhotoOk(false)}
+                    className="h-full w-full object-cover"
+                    draggable={false}
+                  />
+                  {/* Ирмэгээр нь ягаан туяа, дээрээс нь зөөлөн гялбаа */}
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(255,79,154,0.55) 100%), linear-gradient(160deg, rgba(255,255,255,0.18), transparent 40%)",
+                    }}
+                  />
+                </div>
+                {/* Зүрхний хүрээний гэрэл */}
+                <svg viewBox="0 0 100 90" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
+                  <path d={HEART_PATH} fill="none" stroke="rgba(255,214,236,0.9)" strokeWidth="0.9" style={{ filter: "drop-shadow(0 0 3px #FF85C8)" }} />
+                </svg>
+              </motion.div>
+            )}
+          </AnimatePresence>
+          {reveal && photoOk && <Sparks key="photo" x="50%" y="46%" count={14} dist={size * 0.62} color="#ffffff" />}
         </motion.div>
 
         <AnimatePresence>

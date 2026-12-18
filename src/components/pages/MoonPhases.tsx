@@ -171,7 +171,7 @@ export function MoonPhases({ onDockHidden }: { onDockHidden?: (h: boolean) => vo
               <p className="font-sans text-[11px] font-medium tracking-[0.35em] text-[#f6d38f]">
                 {stages[i].label.toUpperCase()} · {stages[i].date}
               </p>
-              <p className="mt-2 whitespace-pre-line font-display italic leading-relaxed text-[#fff5fc]" style={{ fontSize: "clamp(17px, 4.6vw, 22px)" }}>
+              <p className="mt-2 whitespace-pre-line font-display italic leading-relaxed text-[#fff5fc]" style={{ fontSize: "clamp(15px, 4.1vw, 20px)" }}>
                 {msg}
               </p>
             </motion.div>

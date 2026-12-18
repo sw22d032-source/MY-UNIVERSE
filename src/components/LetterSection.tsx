@@ -196,9 +196,10 @@ function Envelope({ phase, onOpen }: { phase: Phase; onOpen: () => void }) {
 /* ---------- Текст аажмаар тодорно ---------- */
 
 function SoftText({ text, instant, onDone }: { text: string; instant: boolean; onDone: () => void }) {
-  const STEP = 0.045;
   const paragraphs = useMemo(() => text.split("\n"), [text]);
   const total = useMemo(() => text.split(/\s+/).filter(Boolean).length, [text]);
+  // Урт захидал удаан хүлээлгэхгүйн тулд үг тодрох хурдыг тохируулна
+  const STEP = total > 200 ? 0.026 : 0.045;
 
   useEffect(() => {
     const t = setTimeout(onDone, instant ? 400 : (0.8 + total * STEP + 0.6) * 1000);
@@ -208,8 +209,15 @@ function SoftText({ text, instant, onDone }: { text: string; instant: boolean; o
   let idx = 0;
   return (
     <div className="font-hand text-[21px] leading-[1.5] text-[#4a2c3a] sm:text-[25px]">
-      {paragraphs.map((para, pi) => (
-        <p key={pi} className={para.trim() === "" ? "h-[0.8em]" : ""}>
+      {paragraphs.map((raw, pi) => {
+        // **...** гэсэн мөрийг онцолно
+        const bold = /^\*\*.*\*\*$/.test(raw.trim());
+        const para = bold ? raw.trim().slice(2, -2) : raw;
+        return (
+        <p
+          key={pi}
+          className={para.trim() === "" ? "h-[0.8em]" : bold ? "my-1 font-semibold text-[#a3245f] [text-shadow:0_0_14px_rgba(255,140,190,0.35)]" : ""}
+        >
           {para
             .split(" ")
             .filter(Boolean)
@@ -228,7 +236,8 @@ function SoftText({ text, instant, onDone }: { text: string; instant: boolean; o
               );
             })}
         </p>
-      ))}
+        );
+      })}
     </div>
   );
 }
