@@ -5,7 +5,9 @@ import { useEffect, useMemo, useState } from "react";
 import { content } from "@/content";
 import { PageHeader, ease } from "./shared";
 
-const HEART_PATH = "M50 88 C 22 66, 2 47, 2 27 A 24 24 0 0 1 50 17 A 24 24 0 0 1 98 27 C 98 47, 78 66, 50 88 Z";
+// Бүтэн зүрх: бүх цэг нь viewBox (0 0 100 90)-д багтана — орой нь тайрагдахгүй
+const HEART_PATH =
+  "M50 87 C 21 66, 3 48, 3 29 C 3 14, 14 4, 27.5 4 C 37.5 4, 45 9.5, 50 18 C 55 9.5, 62.5 4, 72.5 4 C 86 4, 97 14, 97 29 C 97 48, 79 66, 50 87 Z";
 const MASK = `url("data:image/svg+xml;utf8,${encodeURIComponent(
   `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90' preserveAspectRatio='none'><path d='${HEART_PATH}' fill='black'/></svg>`
 )}")`;
