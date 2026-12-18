@@ -85,12 +85,12 @@ export function HeartOfStars({ glow, active }: { glow: THREE.Texture; active: bo
     mat.current.opacity += ((active ? 1 : 0) - mat.current.opacity) * damp(dt, 1.5);
     p.visible = mat.current.opacity > 0.01;
     const aspect = size.width / size.height;
-    const sc = 0.85 * Math.min(1, aspect / 0.95) * (1 + Math.sin(s.clock.elapsedTime * 2.2) * 0.025);
+    const sc = 0.72 * Math.min(1, aspect / 0.82) * (1 + Math.sin(s.clock.elapsedTime * 2.2) * 0.025);
     p.scale.setScalar(sc);
   });
 
   return (
-    <points ref={points} position={[0, 3.0, 0]}>
+    <points ref={points} position={[0, 3.9, 0]}>
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[current, 3]} />
       </bufferGeometry>

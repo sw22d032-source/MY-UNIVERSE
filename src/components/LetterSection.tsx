@@ -236,14 +236,16 @@ function SoftText({ text, instant, onDone }: { text: string; instant: boolean; o
 /* ---------- Хэсэг бүхэлдээ ---------- */
 
 export function Letter({ onOpen, onDone }: { onOpen: () => void; onDone: () => void }) {
-  const l = content.letter;
+  const l = content.letter as typeof content.letter & { signature?: string; from?: string };
   const [phase, setPhase] = useState<Phase>("idle");
   const [instant, setInstant] = useState(false);
   const timers = useRef<number[]>([]);
   const schedule = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  const full = `${l.greeting}\n\n${l.body}\n\n${l.signature}\n${l.from}`;
+  // Гарын үсэг байхгүй байсан ч ажиллана
+  const sign = [l.signature, l.from].filter(Boolean).join("\n");
+  const full = [l.greeting, l.body, sign].filter(Boolean).join("\n\n");
 
   const open = () => {
     if (phase !== "idle") return;

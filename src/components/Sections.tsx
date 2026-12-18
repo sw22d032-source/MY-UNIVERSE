@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { content } from "@/content";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -436,12 +436,101 @@ export function StarsSection({
   );
 }
 
+/* ---------- Хамт байсан хугацааны тоолуур ---------- */
+
+function useCountUp(target: number, start: boolean, duration = 2.4) {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    if (!start) return;
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - t0) / (duration * 1000));
+      setV(Math.round(target * (1 - Math.pow(1 - p, 4))));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, start, duration]);
+  return v;
+}
+
+function TogetherCounter({ delay }: { delay: number }) {
+  const t = content.together;
+  const since = useMemo(() => new Date(`${t.since}T00:00:00+08:00`).getTime(), [t.since]);
+  const [now, setNow] = useState(() => Date.now());
+  const [started, setStarted] = useState(false);
+  const [live, setLive] = useState(false);
+
+  useEffect(() => {
+    const a = setTimeout(() => setStarted(true), delay * 1000);
+    const b = setTimeout(() => setLive(true), (delay + 2.5) * 1000);
+    return () => {
+      clearTimeout(a);
+      clearTimeout(b);
+    };
+  }, [delay]);
+
+  // Тоо гүйж дууссаны дараа секунд бүр шинэчлэгдэнэ
+  useEffect(() => {
+    if (!live) return;
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [live]);
+
+  const diff = Math.max(0, now - since);
+  const days = Math.floor(diff / 86_400_000);
+  const hours = Math.floor(diff / 3_600_000);
+  const seconds = Math.floor(diff / 1000);
+
+  const cDays = useCountUp(days, started);
+  const cHours = useCountUp(hours, started);
+  const cSeconds = useCountUp(seconds, started);
+  const fmt = (n: number) => n.toLocaleString("en-US");
+
+  const items = [
+    { v: live ? days : cDays, l: "өдөр", big: true },
+    { v: live ? hours : cHours, l: "цаг" },
+    { v: live ? seconds : cSeconds, l: "секунд" },
+  ];
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 14, filter: "blur(8px)" }}
+      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      transition={{ duration: 1, delay: delay - 0.3, ease }}
+      className="flex flex-col items-center gap-2"
+    >
+      <p className="font-sans text-[10px] uppercase tracking-[0.45em] text-[#D8C5E8]">♡ {t.label} ♡</p>
+      <div className="flex items-stretch gap-2 sm:gap-3">
+        {items.map((it, i) => (
+          <div
+            key={i}
+            className={`glass-card flex min-w-[78px] flex-col items-center rounded-2xl px-3 py-2 sm:min-w-[96px] sm:px-4 ${
+              it.big ? "shadow-[0_0_40px_rgba(255,126,182,0.35)]" : ""
+            }`}
+          >
+            <span
+              className={`font-display tabular-nums leading-none text-starlight ${
+                it.big ? "text-3xl text-[#ffd1ea] sm:text-4xl" : "text-xl sm:text-2xl"
+              }`}
+            >
+              {fmt(it.v)}
+            </span>
+            <span className="mt-1 font-sans text-[9px] uppercase tracking-[0.3em] text-[#D8C5E8]">{it.l}</span>
+          </div>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
 /* ---------- 5. Төгсгөл ---------- */
 
 export function Finale({ onReplay }: { onReplay: () => void }) {
   const f = content.finale;
   return (
-    <div className="absolute inset-x-0 bottom-[8vh] flex flex-col items-center gap-5 px-6 text-center">
+    <div className="absolute inset-x-0 bottom-[4vh] flex flex-col items-center gap-3 px-6 text-center sm:bottom-[5vh] sm:gap-4">
       <motion.div variants={fadeUp} initial="hidden" animate="show" custom={2}>
         <Eyebrow>{f.eyebrow}</Eyebrow>
       </motion.div>
@@ -469,7 +558,8 @@ export function Finale({ onReplay }: { onReplay: () => void }) {
       >
         {f.subtitle}
       </motion.p>
-      <motion.div variants={fadeUp} initial="hidden" animate="show" custom={8} className="mt-2">
+      <TogetherCounter delay={3.2} />
+      <motion.div variants={fadeUp} initial="hidden" animate="show" custom={11} className="mt-1">
         <GlowButton onClick={onReplay}>{f.replay}</GlowButton>
       </motion.div>
     </div>
