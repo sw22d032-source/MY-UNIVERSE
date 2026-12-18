@@ -139,7 +139,7 @@ function heartbeat(t: number) {
 }
 
 function Shockwave({ ring, color, delay }: { ring: THREE.Texture; color: string; delay: number }) {
-  const hdr = useMemo(() => new THREE.Color(color).multiplyScalar(2.4), [color]);
+  const hdr = useMemo(() => new THREE.Color(color), [color]);
   const sprite = useRef<THREE.Sprite>(null);
   const age = useRef(-delay);
   useFrame((_, dt) => {

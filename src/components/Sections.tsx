@@ -189,12 +189,12 @@ function StarMessage({ index, onClose }: { index: number; onClose: () => void })
       onClick={onClose}
     >
       <motion.div
-        initial={{ scale: 0.85, opacity: 0, y: 60, rotateX: 18, filter: "blur(14px)" }}
-        animate={{ scale: 1, opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)" }}
-        exit={{ scale: 0.92, opacity: 0, y: -20, filter: "blur(8px)" }}
-        transition={{ duration: 1, delay: 0.35, ease }}
-        style={{ transformPerspective: 900 }}
-        className="w-full max-w-md"
+        // iOS Safari: backdrop-filter-тэй элементэд 3D эргэлт, filter хэрэглэхгүй (алга болдог алдаа)
+        initial={{ scale: 0.88, opacity: 0, y: 50 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        exit={{ scale: 0.94, opacity: 0, y: -20 }}
+        transition={{ duration: 0.9, delay: 0.35, ease }}
+        className="relative z-10 w-full max-w-md"
         onClick={(e) => {
           e.stopPropagation();
           if (!done) skip();

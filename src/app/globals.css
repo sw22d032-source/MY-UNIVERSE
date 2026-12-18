@@ -136,3 +136,13 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .glass-shine, .animate-spin-slow, .seal { animation: none; }
 }
+
+/* backdrop-filter ажиллахгүй хөтөч дээр шилэн карт тунгалаг биш, тод харагдана */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-card {
+    background: rgba(32, 18, 62, 0.92);
+  }
+  .glass-btn {
+    background: rgba(60, 36, 110, 0.85);
+  }
+}

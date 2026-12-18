@@ -251,9 +251,9 @@ function Edge({
   const line = useRef<any>(null);
   const tip = useMemo(() => new THREE.Vector3(), []);
   const last = useRef<number[]>([]);
-  const base = useMemo(() => new THREE.Color(1.15, 0.95, 0.6), []);
-  const bright = useMemo(() => new THREE.Color(1.6, 1.3, 0.8), []);
-  const hot = useMemo(() => new THREE.Color(2.2, 1.1, 1.7), []);
+  const base = useMemo(() => new THREE.Color(0.95, 0.8, 0.52), []);
+  const bright = useMemo(() => new THREE.Color(1, 0.9, 0.62), []);
+  const hot = useMemo(() => new THREE.Color(1, 0.55, 0.82), []);
 
   useFrame((s, dt) => {
     const l = line.current;
@@ -323,7 +323,7 @@ function HeartOutline({ points, shared }: { points: THREE.Vector3[]; shared: Rea
     <Line
       ref={line}
       points={points}
-      color={new THREE.Color(2.4, 1.0, 1.8)}
+      color={new THREE.Color(1, 0.5, 0.78)}
       lineWidth={2.2}
       dashed
       dashSize={0.0001}
@@ -449,9 +449,10 @@ export function Burst({
       vel[i * 3 + 1] = u * sp;
       vel[i * 3 + 2] = s * Math.sin(th) * sp * 0.6;
       const c = palette[i % palette.length];
-      col[i * 3] = c.r * 2;
-      col[i * 3 + 1] = c.g * 2;
-      col[i * 3 + 2] = c.b * 2;
+      // iOS дээр 1-ээс их өнгөний утга бараан толбо болдог тул хязгаарлана
+      col[i * 3] = c.r;
+      col[i * 3 + 1] = c.g;
+      col[i * 3 + 2] = c.b;
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
@@ -492,7 +493,7 @@ export function Burst({
   return (
     <group position={origin}>
       <points ref={pts} geometry={geo}>
-        <pointsMaterial ref={mat} map={glow} size={0.16} vertexColors transparent depthWrite={false} toneMapped={false} blending={THREE.AdditiveBlending} />
+        <pointsMaterial ref={mat} map={glow} size={0.18} vertexColors transparent depthWrite={false} blending={THREE.AdditiveBlending} />
       </points>
       <sprite ref={ring1}>
         <spriteMaterial map={ring} color="#ffd9a0" transparent depthWrite={false} blending={THREE.AdditiveBlending} />

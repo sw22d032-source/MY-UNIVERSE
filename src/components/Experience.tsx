@@ -125,8 +125,8 @@ export default function Experience() {
       </motion.div>
 
 
-      {/* Текстэн давхарга */}
-      <div className="pointer-events-none absolute inset-0">
+      {/* Текстэн давхарга — 3D шошгоны (z ≤ 5) дээр байрлана */}
+      <div className="pointer-events-none absolute inset-0 z-10">
         <AnimatePresence mode="wait">
           <motion.section
             key={step}
