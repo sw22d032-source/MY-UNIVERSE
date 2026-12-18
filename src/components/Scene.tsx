@@ -11,6 +11,7 @@ import { Burst, Constellation, useStarPositions } from "./three/Constellation";
 import { HeartOfStars, OrbitStars } from "./three/Extras";
 import { Moon } from "./three/Moon";
 import { PulseHeart } from "./three/PulseHeart";
+import { NameStars } from "./three/NameStars";
 import { QualityContext, type Quality } from "./three/quality";
 import { Galaxies, NebulaLayers, NebulaSky, ShootingStars, StarField } from "./three/Space";
 
@@ -53,6 +54,8 @@ function Universe({ step, opened, selected, onSelectStar, onHeartPulse, celebrat
 
   const focus = step === "stars" && selected !== null ? positions[selected] : null;
   const low = quality.low;
+  // HTML голлосон хуудсуудад background-ийг тайвшруулна
+  const calm = ["letter", "moon", "jar", "puzzle", "mood"].includes(step);
 
   return (
     <>
@@ -61,18 +64,19 @@ function Universe({ step, opened, selected, onSelectStar, onHeartPulse, celebrat
 
       {/* Гүнээс ойр руу: тэнгэр → галактик → мананцарын давхаргууд → одод → тоосонцор */}
       <NebulaSky />
-      <Galaxies glow={glow} focus={step === "letter"} />
+      <Galaxies glow={glow} focus={calm} />
       <NebulaLayers />
-      <StarField focus={step === "letter"} />
-      <group visible={step !== "letter"}>
+      <StarField focus={calm} />
+      <group visible={!calm}>
         <Sparkles count={low ? 70 : 150} scale={[26, 16, 12]} size={2} speed={quality.reduced ? 0.05 : 0.22} opacity={0.55} color="#e3d4ff" />
       </group>
       <Sparkles count={low ? 30 : 70} scale={[14, 9, 6]} size={3.5} speed={quality.reduced ? 0.04 : 0.15} opacity={0.35} color="#ffd6ec" />
       <Suspense fallback={null}>
-        <Moon glow={glow} />
+        <Moon glow={glow} away={step === "name"} />
       </Suspense>
       <ShootingStars />
 
+      <NameStars glow={glow} active={step === "name"} />
       <PulseHeart visible={step === "welcome"} glow={glow} ring={ring} onPulse={onHeartPulse} />
       <OrbitStars glow={glow} visible={step === "photo"} pulse={photoPulse} />
       <Constellation

@@ -342,7 +342,7 @@ export function Galaxies({ glow, focus = false }: { glow: THREE.Texture; focus?:
     <>
       <Galaxy
         glow={glow}
-        position={[-halfW * (portrait ? 0.75 : 0.8), portrait ? halfH * 0.55 : -halfH * 0.58, -90]}
+        position={[-halfW * (portrait ? 0.82 : 0.8), portrait ? halfH * 0.84 : -halfH * 0.58, -90]}
         scale={s}
         tilt={[1.05, 0.2, 0.5]}
         arms={3}

@@ -10,12 +10,32 @@ import { useQuality } from "./quality";
 
 const CAMERA: Record<Step, [number, number, number]> = {
   welcome: [0, 0, 10],
+  name: [0, 0, 12],
   photo: [0, 0, 7],
+  twoStars: [0, 0.3, 11],
   stars: [0, 0, STAR_CAMERA_Z],
+  reasons: [0, 0.6, 12],
+  moon: [0, 0, 10],
+  jar: [0, -0.3, 10],
+  puzzle: [0, 0, 10],
   letter: [0, -0.6, 9],
+  mood: [0, 0.3, 11],
   finale: [0, 0.4, 14],
 };
-const LOOK_Y: Record<Step, number> = { welcome: 0, photo: 0, stars: 0, letter: -0.6, finale: 0.6 };
+const LOOK_Y: Record<Step, number> = {
+  welcome: 0,
+  name: 0,
+  photo: 0,
+  twoStars: 0,
+  stars: 0,
+  reasons: 0,
+  moon: 0,
+  jar: 0,
+  puzzle: 0,
+  letter: -0.6,
+  mood: 0,
+  finale: 0.6,
+};
 
 /** Алхам бүрт камер зөөлөн шилжинэ; эхлэлд алсаас ойртож орно (Canvas-ийн анхны z = 26) */
 export function CameraRig({ step, focus, zoom = false }: { step: Step; focus: THREE.Vector3 | null; zoom?: boolean }) {

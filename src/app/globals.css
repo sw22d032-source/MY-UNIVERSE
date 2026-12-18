@@ -62,6 +62,42 @@ body {
     border: 1.5px solid rgba(255, 210, 230, 0.35);
     box-shadow: inset 0 1px 2px rgba(120, 10, 50, 0.4);
   }
+  /* Зүрхний савны шил: гэрэлтсэн ирмэг, дотоод гэрэл */
+  .jar-glass {
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03) 40%, rgba(255, 255, 255, 0.08));
+    border: 1.5px solid rgba(255, 255, 255, 0.38);
+    box-shadow:
+      inset 0 0 36px rgba(255, 190, 230, 0.28),
+      inset 0 -20px 40px rgba(255, 126, 182, 0.12),
+      0 0 34px rgba(255, 170, 220, 0.35),
+      0 0 80px rgba(167, 107, 232, 0.35);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+  /* Нэрийн картууд: шилэн, hover үед алтлаг хүрээ */
+  .name-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03)), rgba(24, 12, 48, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 26px rgba(10, 4, 30, 0.35);
+    transition: border-color 0.4s, box-shadow 0.4s;
+  }
+  .name-card:hover,
+  .name-card-on {
+    border-color: rgba(255, 214, 150, 0.75);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 22px rgba(255, 200, 120, 0.35), 0 8px 26px rgba(10, 4, 30, 0.35);
+  }
+  /* "Дараах" товч: алтлаг–нил ягаан gradient хүрээ, зөөлөн pulse */
+  .glass-btn.next-btn {
+    position: relative;
+    background:
+      linear-gradient(180deg, rgba(74, 44, 128, 0.92), rgba(42, 22, 82, 0.92)) padding-box,
+      linear-gradient(120deg, #ffd99a, #ff9ccc 45%, #a98bff 100%) border-box;
+    color: #fff5fc;
+    border: 1.5px solid transparent;
+    animation: nextPulse 2.8s ease-in-out infinite;
+  }
   .glass-btn {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
     border: 1px solid rgba(255, 255, 255, 0.22);
@@ -122,6 +158,15 @@ body {
   100% { transform: translateX(120%); }
 }
 
+@keyframes nextPulse {
+  0%, 100% {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 0 18px rgba(255, 190, 140, 0.25), 0 0 40px rgba(169, 139, 255, 0.2);
+  }
+  50% {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 30px rgba(255, 200, 140, 0.5), 0 0 60px rgba(169, 139, 255, 0.4);
+  }
+}
+
 @keyframes sealGlow {
   0%, 100% {
     box-shadow: 0 5px 12px rgba(80, 10, 40, 0.45), inset 0 -4px 7px rgba(90, 0, 40, 0.35),
@@ -134,7 +179,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .glass-shine, .animate-spin-slow, .seal { animation: none; }
+  .glass-shine, .animate-spin-slow, .seal, .next-btn { animation: none; }
 }
 
 /* backdrop-filter ажиллахгүй хөтөч дээр шилэн карт тунгалаг биш, тод харагдана */
