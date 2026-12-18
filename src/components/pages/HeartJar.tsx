@@ -124,7 +124,6 @@ export function HeartJar({ onDockHidden, onDockHot }: { onDockHidden?: (h: boole
                       style={{ left: `${p.x}%`, top: `${p.y}%`, background: t.paper, boxShadow: `0 0 12px ${t.glow}aa` }}
                       animate={{ y: [0, -7, 0], rotate: [p.r, p.r + 10, p.r] }}
                       transition={{ duration: 3.2 + p.d, repeat: Infinity, ease: "easeInOut", delay: p.d }}
-                      exit={{ y: -200, opacity: 0 }}
                     >
                       <span className="absolute inset-x-0 top-1/2 h-px bg-black/10" />
                     </motion.div>

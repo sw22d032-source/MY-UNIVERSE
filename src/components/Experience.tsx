@@ -48,6 +48,17 @@ export default function Experience() {
   // Хуудсууд "Дараах" товчийг түр нууж (захидал нээлттэй үед) эсвэл гэрэлтүүлж (дуусгасан үед) болно
   const [dockHidden, setDockHidden] = useState(false);
   const [dockHot, setDockHot] = useState(false);
+
+  // Хамгаалалт: аль нэг хуудасны гарах animation гацвал шинэ хуудас гарч ирэхгүй болдог.
+  // 1.6 секундэд шинэ хуудас гараагүй бол AnimatePresence-ийг шинээр эхлүүлнэ.
+  const [presenceKey, setPresenceKey] = useState(0);
+  const mountedStep = useRef<Step | null>(null);
+  useEffect(() => {
+    const t = setTimeout(() => {
+      if (mountedStep.current !== step) setPresenceKey((k) => k + 1);
+    }, 1600);
+    return () => clearTimeout(t);
+  }, [step]);
   const music = useRef<Music | null>(null);
 
   useEffect(() => () => music.current?.stop(), []);
@@ -149,12 +160,15 @@ export default function Experience() {
 
       {/* Текстэн давхарга — 3D шошгоны (z ≤ 5) дээр байрлана */}
       <div className="pointer-events-none absolute inset-0 z-10">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" key={presenceKey}>
           <motion.section
             key={step}
             className="absolute inset-0 flex items-center justify-center"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
+            onAnimationStart={() => {
+              mountedStep.current = step;
+            }}
             exit={{ opacity: 0, filter: "blur(10px)", transition: { duration: 0.9 } }}
           >
             {step === "welcome" && <Welcome pulses={pulses} onEnter={() => go(nextOf("welcome"))} />}
