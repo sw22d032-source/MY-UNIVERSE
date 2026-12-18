@@ -1,0 +1,54 @@
+"use client";
+
+import { useFrame } from "@react-three/fiber";
+import { useMemo, useRef } from "react";
+import * as THREE from "three";
+import type { Step } from "@/lib/types";
+import { damp } from "./assets";
+import { STAR_CAMERA_Z } from "./Constellation";
+import { useQuality } from "./quality";
+
+const CAMERA: Record<Step, [number, number, number]> = {
+  welcome: [0, 0, 10],
+  photo: [0, 0, 7],
+  stars: [0, 0, STAR_CAMERA_Z],
+  letter: [0, -0.6, 9],
+  finale: [0, 0.4, 14],
+};
+const LOOK_Y: Record<Step, number> = { welcome: 0, photo: 0, stars: 0, letter: -0.6, finale: 0.6 };
+
+/** Алхам бүрт камер зөөлөн шилжинэ; эхлэлд алсаас ойртож орно (Canvas-ийн анхны z = 26) */
+export function CameraRig({ step, focus }: { step: Step; focus: THREE.Vector3 | null }) {
+  const q = useQuality();
+  const pos = useMemo(() => new THREE.Vector3(), []);
+  const lookTarget = useMemo(() => new THREE.Vector3(), []);
+  const look = useRef(new THREE.Vector3());
+
+  useFrame((s, dt) => {
+    const px = q.reduced ? 0 : s.pointer.x;
+    const py = q.reduced ? 0 : s.pointer.y;
+    let speed = 1.4;
+    if (step === "stars" && focus) {
+      lookTarget.set(focus.x, focus.y - 1.55, focus.z);
+      pos.set(lookTarget.x + px * 0.15, lookTarget.y + py * 0.1, focus.z + 5.5);
+      speed = 1.6;
+    } else {
+      const [x, y, z] = CAMERA[step];
+      const par = step === "welcome" ? 1.2 : 0.9;
+      pos.set(x + px * par, y + py * par * 0.55, z);
+      if (step === "letter" && !q.reduced) {
+        // Маш удаан parallax хөдөлгөөн
+        const t = s.clock.elapsedTime;
+        pos.x += Math.sin(t * 0.07) * 0.7;
+        pos.y += Math.sin(t * 0.05) * 0.3;
+      }
+      lookTarget.set(0, LOOK_Y[step], 0);
+      if (step === "welcome") speed = 0.9;
+    }
+    if (q.reduced) speed *= 2.5;
+    s.camera.position.lerp(pos, damp(dt, speed));
+    look.current.lerp(lookTarget, damp(dt, speed));
+    s.camera.lookAt(look.current);
+  });
+  return null;
+}
